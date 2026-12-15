@@ -257,5 +257,5 @@ export function normalizedRankProgress(
     0,
     Math.min(1, (Number(score || 0) - previous) / (next - previous)),
   );
-  return (rank - 1) / maxRank + fraction * (1 / maxRank);
+  return (rank + fraction) / maxRank;
 }

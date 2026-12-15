@@ -72,8 +72,16 @@ describe("cellFill", () => {
 describe("normalizedRankProgress", () => {
   it("combines current rank and score progress into a zero-to-one value", () => {
     expect(normalizedRankProgress(0, 50, [0, 100, 200])).toBe(0.25);
-    expect(normalizedRankProgress(1, 150, [0, 100, 200])).toBe(0.25);
+    expect(normalizedRankProgress(1, 100, [0, 100, 200])).toBe(0.5);
+    expect(normalizedRankProgress(1, 150, [0, 100, 200])).toBe(0.75);
     expect(normalizedRankProgress(2, 200, [0, 100, 200])).toBe(1);
+  });
+
+  it("never decreases as the score rises across a rank boundary", () => {
+    const t = [0, 100, 200, 300];
+    const justBelow = normalizedRankProgress(0, 99, t);
+    const atRank = normalizedRankProgress(1, 100, t);
+    expect(atRank).toBeGreaterThan(justBelow);
   });
 
   it("clamps out-of-range progress and handles missing or degenerate thresholds", () => {

@@ -186,15 +186,13 @@ export function StrengthWidget({ progress }: Props) {
           0,
         ) / scenarios.length;
 
-      const rankIndex = rankDefs.length
-        ? Math.max(
-            0,
-            Math.min(
-              rankDefs.length - 1,
-              Math.floor((percent / 100) * rankDefs.length),
-            ),
-          )
-        : 0;
+      // `average` is in [0, 1] across all ranks; whole ranks achieved on
+      // average pick the label, and zero means no rank yet.
+      const wholeRanks = Math.min(
+        rankDefs.length,
+        Math.floor(average * rankDefs.length + 1e-9),
+      );
+      const rankIndex = wholeRanks > 0 ? wholeRanks - 1 : -1;
 
       return {
         label,
