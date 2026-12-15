@@ -41,6 +41,8 @@ export function GetRunStatsEvents(arg1:string):Promise<Array<models.RunStatsEven
 
 export function GetRunTrace(arg1:string):Promise<string>;
 
+export function GetScenarioScoreHistory(arg1:Array<string>):Promise<models.ScoreHistoryResult>;
+
 export function GetScreenCaptureInfo():Promise<screen.CaptureStatus>;
 
 export function GetSettings():Promise<models.Settings>;

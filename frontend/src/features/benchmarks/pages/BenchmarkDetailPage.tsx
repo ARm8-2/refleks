@@ -13,6 +13,7 @@ import { ArrowLeft, Check, Play, Share2, Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { BenchmarkProgressTable } from "../components/detail/BenchmarkProgressTable";
+import { ProgressHistoryWidget } from "../components/detail/ProgressHistoryWidget";
 import { RankDistributionWidget } from "../components/detail/RankDistributionWidget";
 import { StrengthWidget } from "../components/detail/StrengthWidget";
 import { useBenchmarkDetailProgress } from "../hooks/useBenchmarkDetailProgress";
@@ -238,6 +239,8 @@ export function BenchmarkDetailPage() {
                 <StrengthWidget progress={progress} />
                 <RankDistributionWidget progress={progress} />
               </div>
+
+              <ProgressHistoryWidget progress={progress} />
             </div>
           )}
 

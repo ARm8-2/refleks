@@ -141,6 +141,28 @@ export const benchmarks: BenchmarksMessages = {
     playInKovaaks: "Afspelen in KovaaK's",
     last10Scores: "Laatste 10 scores",
   },
+  // TODO(i18n): untranslated prototype strings.
+  progressHistory: {
+    title: "Progress over time",
+    description:
+      "Rebuilt from your local Kovaak's stats files and scored against today's rank thresholds.",
+    levelOverall: "Overall",
+    levelCategory: "Category",
+    levelSubcategory: "Subcategory",
+    levelScenario: "Scenario",
+    range30d: "30d",
+    range90d: "90d",
+    range1y: "1y",
+    rangeAll: "All",
+    allCategories: "All categories",
+    unranked: "Unranked",
+    changeHeading: "Change in range",
+    noHistory: "No local runs found for this benchmark's scenarios.",
+    filesScanned: "{count} stats files scanned",
+    coverageWarning:
+      "{count} of {total} scenarios have a better score on Kovaak's than in your local stats files, so their history here is incomplete.",
+    localBest: "Local best {local} · Kovaak's {kovaaks}",
+  },
   card: {
     favorite: "Favoriet",
     unfavorite: "Niet meer favoriet",

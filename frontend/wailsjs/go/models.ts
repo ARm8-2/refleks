@@ -776,6 +776,22 @@ export namespace models {
 	
 	
 	
+	export class ScenarioDayBest {
+	    date: string;
+	    best: number;
+	    runs: number;
+	
+	    static createFrom(source: any = {}) {
+	        return new ScenarioDayBest(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.date = source["date"];
+	        this.best = source["best"];
+	        this.runs = source["runs"];
+	    }
+	}
 	export class ScenarioNote {
 	    notes: string;
 	    sens: string;
@@ -791,6 +807,76 @@ export namespace models {
 	    }
 	}
 	
+	export class ScenarioScoreHistory {
+	    name: string;
+	    runs: number;
+	    days: ScenarioDayBest[];
+	
+	    static createFrom(source: any = {}) {
+	        return new ScenarioScoreHistory(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.name = source["name"];
+	        this.runs = source["runs"];
+	        this.days = this.convertValues(source["days"], ScenarioDayBest);
+	    }
+	
+		convertValues(a: any, classs: any, asMap: boolean = false): any {
+		    if (!a) {
+		        return a;
+		    }
+		    if (a.slice && a.map) {
+		        return (a as any[]).map(elem => this.convertValues(elem, classs));
+		    } else if ("object" === typeof a) {
+		        if (asMap) {
+		            for (const key of Object.keys(a)) {
+		                a[key] = new classs(a[key]);
+		            }
+		            return a;
+		        }
+		        return new classs(a);
+		    }
+		    return a;
+		}
+	}
+	export class ScoreHistoryResult {
+	    statsDir: string;
+	    filesScanned: number;
+	    parseErrors: number;
+	    scenarios: ScenarioScoreHistory[];
+	
+	    static createFrom(source: any = {}) {
+	        return new ScoreHistoryResult(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.statsDir = source["statsDir"];
+	        this.filesScanned = source["filesScanned"];
+	        this.parseErrors = source["parseErrors"];
+	        this.scenarios = this.convertValues(source["scenarios"], ScenarioScoreHistory);
+	    }
+	
+		convertValues(a: any, classs: any, asMap: boolean = false): any {
+		    if (!a) {
+		        return a;
+		    }
+		    if (a.slice && a.map) {
+		        return (a as any[]).map(elem => this.convertValues(elem, classs));
+		    } else if ("object" === typeof a) {
+		        if (asMap) {
+		            for (const key of Object.keys(a)) {
+		                a[key] = new classs(a[key]);
+		            }
+		            return a;
+		        }
+		        return new classs(a);
+		    }
+		    return a;
+		}
+	}
 	export class SessionNote {
 	    name: string;
 	    notes: string;
