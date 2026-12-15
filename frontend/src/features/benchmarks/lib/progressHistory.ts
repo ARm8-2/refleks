@@ -233,3 +233,22 @@ export function seriesChanges(
       return { series: s, start, end, delta: end - start };
     });
 }
+
+/**
+ * X-axis ticks at local midnights between `start` and `end`, thinned to at
+ * most `maxTicks` with a whole-day step, so date-only labels never repeat.
+ */
+export function dayTicks(start: number, end: number, maxTicks = 8): number[] {
+  if (!(end >= start)) return [];
+  const first = new Date(start);
+  first.setHours(0, 0, 0, 0);
+  if (first.getTime() < start) first.setDate(first.getDate() + 1);
+  const days: number[] = [];
+  for (const d = new Date(first); d.getTime() <= end; d.setDate(d.getDate() + 1)) {
+    days.push(d.getTime());
+  }
+  // Range shorter than a day with no midnight inside: one tick at the start.
+  if (days.length === 0) return [start];
+  const step = Math.max(1, Math.ceil(days.length / Math.max(1, maxTicks)));
+  return days.filter((_, i) => i % step === 0);
+}

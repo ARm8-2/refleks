@@ -3,6 +3,7 @@ import type { BenchmarkProgress } from "@/shared/types";
 import {
   buildProgressTimeline,
   continuousRank,
+  dayTicks,
   seriesChanges,
 } from "./progressHistory";
 
@@ -88,5 +89,28 @@ describe("buildProgressTimeline", () => {
     const since = new Date(2026, 0, 2).getTime();
     const changes = seriesChanges(timeline, "scenario", since);
     expect(changes.map((c) => c.delta)).toEqual([0, 2]);
+  });
+});
+
+describe("dayTicks", () => {
+  const day = (d: number, h = 0) => new Date(2026, 11, d, h).getTime();
+
+  it("puts one tick per local midnight with no repeated days", () => {
+    // Dec 11 00:00 to Dec 15 21:30 (the "now" anchor that caused a repeat).
+    const ticks = dayTicks(day(11), day(15, 21));
+    expect(ticks).toEqual([day(11), day(12), day(13), day(14), day(15)]);
+  });
+
+  it("skips a partial first day and thins long ranges", () => {
+    expect(dayTicks(day(11, 9), day(13, 1))).toEqual([day(12), day(13)]);
+    const long = dayTicks(day(1), new Date(2027, 11, 1).getTime(), 8);
+    expect(long.length).toBeLessThanOrEqual(8);
+    expect(new Set(long.map((t) => new Date(t).toDateString())).size).toBe(
+      long.length,
+    );
+  });
+
+  it("handles a range inside one day", () => {
+    expect(dayTicks(day(11, 9), day(11, 10))).toEqual([day(11, 9)]);
   });
 });
