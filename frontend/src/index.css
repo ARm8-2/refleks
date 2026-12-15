@@ -138,6 +138,16 @@
     --chart-3: #f5a524;
     --chart-4: #af57db;
     --chart-5: #e23670;
+    /* Categorical series for many-line charts. Validated order: blue, orange,
+       aqua, yellow, magenta, green, violet, red. Use in this order only. */
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --series-3: #00b894;
+    --series-4: #f2a600;
+    --series-5: #ee7fac;
+    --series-6: #008a17;
+    --series-7: #6a4ce2;
+    --series-8: #ec4647;
 
     /* Semantic UI colors */
     --border-subtle: #cccccc0d;
@@ -240,6 +250,14 @@
     --chart-3: #f6b44a;
     --chart-4: #b66be3;
     --chart-5: #e45579;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --series-5: #e24d8b;
+    --series-6: #0aac23;
+    --series-7: #9887ef;
+    --series-8: #eb6263;
 
     /* Semantic UI colors */
     --border-subtle: #3434340d;

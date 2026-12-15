@@ -46,3 +46,24 @@ export interface BenchmarkProgress {
   ranks: RankDef[];
   categories: ProgressCategory[];
 }
+
+export interface ScenarioDayBest {
+  /** Local calendar date, YYYY-MM-DD. */
+  date: string;
+  /** Highest score that day (not cumulative). */
+  best: number;
+  runs: number;
+}
+
+export interface ScenarioScoreHistory {
+  name: string;
+  runs: number;
+  days: ScenarioDayBest[];
+}
+
+export interface ScoreHistoryResult {
+  statsDir: string;
+  filesScanned: number;
+  parseErrors: number;
+  scenarios: ScenarioScoreHistory[];
+}

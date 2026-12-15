@@ -18,6 +18,7 @@ import {
   GetRunReplayStatus as _GetRunReplayStatus,
   GetRunStatsEvents as _GetRunStatsEvents,
   GetRunTrace as _GetRunTrace,
+  GetScenarioScoreHistory as _GetScenarioScoreHistory,
   GetScreenCaptureInfo as _GetScreenCaptureInfo,
   GetSettings as _GetSettings,
   GetVersion as _GetVersion,
@@ -45,6 +46,7 @@ import type {
   RunPerformanceEvent,
   RunRecord,
   RunStatsEvent,
+  ScoreHistoryResult,
   ScreenCaptureInfo,
   Settings,
   UpdateInfo,
@@ -188,6 +190,13 @@ export async function getBenchmarkProgress(
 ): Promise<BenchmarkProgress> {
   const res = await _GetBenchmarkProgress(benchmarkId);
   return res as unknown as BenchmarkProgress;
+}
+
+export async function getScenarioScoreHistory(
+  names: string[],
+): Promise<ScoreHistoryResult> {
+  const res = await _GetScenarioScoreHistory(names);
+  return res as unknown as ScoreHistoryResult;
 }
 
 export async function getAllBenchmarkProgresses(): Promise<

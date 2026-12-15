@@ -78,6 +78,10 @@ export function GetRunTrace(arg1) {
   return window['go']['main']['App']['GetRunTrace'](arg1);
 }
 
+export function GetScenarioScoreHistory(arg1) {
+  return window['go']['main']['App']['GetScenarioScoreHistory'](arg1);
+}
+
 export function GetScreenCaptureInfo() {
   return window['go']['main']['App']['GetScreenCaptureInfo']();
 }

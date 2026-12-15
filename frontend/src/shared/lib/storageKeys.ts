@@ -14,6 +14,8 @@ export const STORAGE_KEYS = {
   benchmarksGroupBy: "refleks.benchmarks.groupBy",
   benchmarksCollapsed: "refleks.benchmarks.collapsed",
   benchmarksDetailStrengthLevel: "refleks.benchmarks.detail.strength.level",
+  benchmarksDetailHistoryLevel: "refleks.benchmarks.detail.history.level",
+  benchmarksDetailHistoryRange: "refleks.benchmarks.detail.history.range",
   benchmarksDetailRankDistributionScope:
     "refleks.benchmarks.detail.rankDistribution.scope",
   benchmarksDetailRankDistributionCategoryIndex:

@@ -20,6 +20,7 @@ import (
 	"refleks/internal/runs"
 	"refleks/internal/runs/screen"
 	"refleks/internal/scenarios"
+	"refleks/internal/scorehistory"
 	appsettings "refleks/internal/settings"
 	"refleks/internal/updater"
 
@@ -33,6 +34,7 @@ type App struct {
 	settingsSvc    *appsettings.Service
 	benchmarkSvc   *benchmarks.Service
 	scenarioSvc    *scenarios.Service
+	scoreHistSvc   *scorehistory.Service
 	updaterSvc     *updater.Service
 	cacheSvc       *cache.Service
 	runStore       *runs.Store
@@ -76,6 +78,9 @@ func (a *App) startup(ctx context.Context) {
 	// Initialize Domain Services
 	a.benchmarkSvc = benchmarks.NewService(a.settingsSvc, a.cacheSvc)
 	a.scenarioSvc = scenarios.NewService(a.settingsSvc)
+	a.scoreHistSvc = scorehistory.NewService(func() string {
+		return appsettings.ResolveKovaaksStatsDir(a.settingsSvc.Get().KovaaksInstallDir)
+	})
 	a.benchmarkSvc.SetOnBenchmarksUpdated(func(items []models.Benchmark) {
 		runtime.EventsEmit(a.ctx, constants.EventBenchmarkCatalogUpdated, map[string]any{"count": len(items)})
 	})
@@ -316,6 +321,12 @@ func (a *App) GetLastScenarioScores(scenarioName string) ([]models.KovaaksLastSc
 		return nil, constants.WrapCoded(constants.ScenarioScoresFetch, err)
 	}
 	return scores, nil
+}
+
+// GetScenarioScoreHistory returns daily best scores for the given scenarios,
+// rebuilt from every local Kovaak's Stats.csv (not limited to recent runs).
+func (a *App) GetScenarioScoreHistory(names []string) (models.ScoreHistoryResult, error) {
+	return a.scoreHistSvc.GetScenarioScoreHistory(names)
 }
 
 // GetBenchmarks returns the cached benchmark list for the Explore UI.
